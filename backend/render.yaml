@@ -1,0 +1,23 @@
+# render.yaml — Deploy backend on Render (free tier)
+services:
+  - type: web
+    name: inventory-backend
+    runtime: python
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "uvicorn app.main:app --host 0.0.0.0 --port $PORT"
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: inventory-db
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "false"
+      - key: ALLOWED_ORIGINS
+        value: "https://your-frontend.vercel.app"
+
+databases:
+  - name: inventory-db
+    databaseName: inventory_db
+    plan: free
